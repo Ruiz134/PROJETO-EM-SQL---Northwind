@@ -175,7 +175,6 @@ queries em tempo real. O risco é mitigado porque:
    ```
 
 <br>
-<br>
 
 ---
 
