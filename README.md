@@ -55,8 +55,9 @@ O conjunto de dados Northwind inclui dados de amostra para o seguinte:
 
 ### 👀 **Visualização Manual:** 
 
-Inserindo Query do arquivo na ferramenta SQL
-<br>
+**Inserindo Query do arquivo na ferramenta SQL**
+
+
 Utilize o arquivo `nortwhind.sql`, para popular o seu banco de dados.
 Na ferramenta SQL, cole o conteudo do arquivo e aperte o ▶️.
 
