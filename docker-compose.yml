@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  db:
+    container_name: db
+    image: postgres:16
+    environment:
+      POSTGRES_DB: northwind
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgresql_bin:/usr/lib/postgresql
+      - postgresql_data:/var/lib/postgresql/data
+      - ./sql/00_create_avaliador.sql:/docker-entrypoint-initdb.d/00_create_avaliador.sql
+      - ./northwind.sql:/docker-entrypoint-initdb.d/01_northwind.sql
+      - ./sql/views.sql:/docker-entrypoint-initdb.d/02_views.sql
+      - ./files:/files
+    ports:
+      - 55432:5432
+    networks:
+      - db
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d northwind" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
+      PGADMIN_DEFAULT_PASSWORD: pgadmin123
+      PGADMIN_LISTEN_PORT: 5050
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - postgresql_bin:/usr/lib/postgresql
+      - pgadmin_root_prefs:/root/.pgadmin
+      - pgadmin_working_dir:/var/lib/pgadmin
+      - ./files:/files
+    ports:
+      - 5050:5050
+    networks:
+      - db
+
+  streamlit:
+    container_name: streamlit
+    build: ./streamlit_app
+    ports:
+      - 8501:8501
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: northwind
+      DB_USER: avaliador
+      DB_PASSWORD: avaliador123
+    volumes:
+      - ./pics:/app/pics
+    networks:
+      - db
+
+networks:
+  db:
+    driver: bridge
+
+volumes:
+  pgadmin_root_prefs:
+    driver: local
+  pgadmin_working_dir:
+    driver: local
+  postgresql_data:
+    driver: local
+  postgresql_bin:
+    driver: local
