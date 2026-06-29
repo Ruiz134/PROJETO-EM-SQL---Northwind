@@ -14,9 +14,9 @@ Este repositório tem como objetivo apresentar um projeto realizado ao longo do 
 ---
 
 ### 🚨 **Atenção**
-```
-As análises disponibilizadas aqui podem ser aplicadas em empresas de todos os tamanhos que desejam se tornar mais analíticas. Através destes relatórios, organizações poderão extrair insights valiosos de seus dados, ajudando na tomada de decisões estratégicas.
-```
+
+`As análises disponibilizadas aqui podem ser aplicadas em empresas de todos os tamanhos que desejam se tornar mais analíticas. Através destes relatórios, organizações poderão extrair insights valiosos de seus dados, ajudando na tomada de decisões estratégicas.
+`
 
 ### ❓ **Perguntas a serem respondidas**
 ```
