@@ -159,6 +159,8 @@ com permissões intencionalmente limitadas:
 | `CREATE TABLE / ALTER TABLE` | ❌ |
 | Acesso a outros schemas | ❌ |
 
+<br>
+
 👉 **Por que edição livre de SQL é permitida?**
 A interface permite que o avaliador edite e execute SQL arbitrário via
 `CREATE OR REPLACE VIEW`. Isso é **intencional para fins didáticos e de
@@ -174,7 +176,6 @@ queries em tempo real. O risco é mitigado porque:
    docker compose down -v && docker compose up --build
    ```
 
-<br>
 
 ---
 
